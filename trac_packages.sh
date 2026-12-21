@@ -121,6 +121,12 @@ while true ; do
             print_help
             exit 0
         ;;
+#*      -d |--day date              search for a specific day in the past
+        -d|--day)
+            shift
+            d="$1"
+            day=`date -d "$d" +%Y-%m-%d`
+        ;;
 #*      -M |--markdown              search for 'remove', 'install' or 'upgrade'
         -M|--markdown)
             autosuffix=".md"
